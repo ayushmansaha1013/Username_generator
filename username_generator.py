@@ -30,7 +30,8 @@ def main():
         elif choice == 2:
             store_username(username)  # Store the last generated username
         elif choice == 3:             #will be implemented in the future
-            print("Coming soon...\n")
+                username_to_delete = input("Enter the username to delete: ")
+                delete_username(username_to_delete)
         elif choice == 4:
             print("Thanks for coming...")
             break  # No parentheses
@@ -41,6 +42,14 @@ def store_username(username):
     with open("username_storage.txt", "a") as file:
         content = file.write(username + "\n")
         print(f"Username '{username}' stored successfully.\n")
+def delete_username(username):
+    with open("username_storage.txt", "r") as file:
+        lines = file.readlines()
+    with open("username_storage.txt", "w") as file:
+        for line in lines:
+            if line.strip() != username:
+                file.write(line)
+    print(f"Username '{username}' deleted successfully.\n")
 
 # Main part
 if __name__ == "__main__":
